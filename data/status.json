@@ -1,7 +1,7 @@
 {
   "servers": {
     "server-a": {
-      "label": "Server A (Primary)",
+      "label": "Server A",
       "status": "degraded",
       "last_seen": "2026-12-31T09:10:57.927330+00:00",
       "services": {
@@ -13,7 +13,7 @@
       }
     },
     "server-b": {
-      "label": "Server B (Backup)",
+      "label": "Server B",
       "status": "down",
       "last_seen": null,
       "services": {
