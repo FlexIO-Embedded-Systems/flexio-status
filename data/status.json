@@ -21,18 +21,6 @@
         "Docker": "down",
         "WireGuard": "down"
       }
-    },
-    "node-01": {
-      "label": "Node 01",
-      "status": "up",
-      "last_seen": "2026-12-31T09:16:27.852466+00:00",
-      "services": {
-        "Docker": "up",
-        "Git": "up",
-        "Website": "up",
-        "WireGuard": "up",
-        "Workspace": "up"
-      }
     }
   },
   "updated_at": "2026-12-31T09:16:27.852466+00:00"
