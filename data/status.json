@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "server-a": {
+      "label": "Server A (Primary)",
+      "status": "unknown",
+      "last_seen": null,
+      "services": {}
+    }
+  }
+}

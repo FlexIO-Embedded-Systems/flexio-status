@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlexIO Status</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1C1C1C;
+      --card: #2E2E2E;
+      --border: #414141;
+      --teal: #007BA7;
+      --orange: #FF8C00;
+      --text: #F0F0F0;
+      --muted: #AEAEAE;
+      --up: #2ECC71;
+      --down: #E74C3C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 3rem 1.25rem;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    h1 {
+      font-family: "JetBrains Mono", monospace;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .teal { color: var(--teal); }
+    .orange { color: var(--orange); }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; font-family: "JetBrains Mono", monospace; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .card.down { border-top-color: var(--down); }
+    .card.degraded { border-top-color: var(--orange); }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .head h2 { font-family: "JetBrains Mono", monospace; font-size: 1.15rem; }
+    .badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .up { color: var(--up); border-color: var(--up); }
+    .degraded { color: var(--orange); border-color: var(--orange); }
+    .down { color: var(--down); border-color: var(--down); }
+    .svc {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .svc span:last-child { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><span class="teal">Flex</span><span class="orange">IO</span> Status</h1>
+    <p class="meta" id="updated">Loading...</p>
+    <div id="servers"></div>
+  </div>
+  <script>
+    fetch("./data/status.json?t=" + Date.now())
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById("updated").textContent =
+          "Last updated: " + (data.updated_at ? new Date(data.updated_at).toLocaleString() : "never");
+        const container = document.getElementById("servers");
+        for (const [, info] of Object.entries(data.servers)) {
+          const card = document.createElement("div");
+          card.className = "card " + info.status;
+          const rows = Object.entries(info.services || {})
+            .map(([name, st]) => `<div class="svc"><span>${name}</span><span class="${st}">${st.toUpperCase()}</span></div>`)
+            .join("");
+          card.innerHTML = `
+            <div class="head">
+              <h2>${info.label}</h2>
+              <span class="badge ${info.status}">${info.status}</span>
+            </div>
+            ${rows || '<div class="svc"><span>No heartbeat received yet</span><span>—</span></div>'}
+          `;
+          container.appendChild(card);
+        }
+      });
+  </script>
+</body>
+</html>
