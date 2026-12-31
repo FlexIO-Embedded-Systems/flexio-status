@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FlexIO Status</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/Logo_Color.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet" />
   <style>
@@ -26,16 +27,36 @@
       padding: 3rem 1.25rem;
     }
     .wrap { max-width: 780px; margin: 0 auto; }
-    h1 {
-      font-family: "JetBrains Mono", monospace;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 1.9rem;
-      margin-bottom: 0.4rem;
+    header { margin-bottom: 2rem; }
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
     }
-    .teal { color: var(--teal); }
-    .orange { color: var(--orange); }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; font-family: "JetBrains Mono", monospace; }
+    .banner-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .accent-bar {
+      width: 100%;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--orange));
+    }
+    .subtitle {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 0.85rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+      font-family: "JetBrains Mono", monospace;
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -46,8 +67,22 @@
     }
     .card.down { border-top-color: var(--down); }
     .card.degraded { border-top-color: var(--orange); }
-    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-    .head h2 { font-family: "JetBrains Mono", monospace; font-size: 1.15rem; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    .head h2 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.15rem;
+    }
+    .seen {
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
     .badge {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
@@ -66,14 +101,37 @@
       border-top: 1px solid var(--border);
       font-size: 0.92rem;
     }
-    .svc span:last-child { font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
+    .svc span:last-child {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+    }
+    footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+    footer a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1><span class="teal">Flex</span><span class="orange">IO</span> Status</h1>
-    <p class="meta" id="updated">Loading...</p>
+    <header>
+      <div class="brand">
+        <img src="./assets/Banner_Color_White.svg" alt="FlexIO Embedded Systems" class="banner-logo" />
+        <div class="accent-bar"></div>
+      </div>
+      <p class="subtitle">System Status</p>
+      <p class="meta" id="updated">Loading...</p>
+    </header>
     <div id="servers"></div>
+    <footer>
+      <a href="https://flexio.co.in" target="_blank" rel="noopener">flexio.co.in</a>
+    </footer>
   </div>
   <script>
     fetch("./data/status.json?t=" + Date.now())
@@ -85,6 +143,9 @@
         for (const [, info] of Object.entries(data.servers)) {
           const card = document.createElement("div");
           card.className = "card " + info.status;
+          const seenText = info.last_seen
+            ? "Last heartbeat: " + new Date(info.last_seen).toLocaleString()
+            : "No heartbeat received yet";
           const rows = Object.entries(info.services || {})
             .map(([name, st]) => `<div class="svc"><span>${name}</span><span class="${st}">${st.toUpperCase()}</span></div>`)
             .join("");
@@ -93,7 +154,8 @@
               <h2>${info.label}</h2>
               <span class="badge ${info.status}">${info.status}</span>
             </div>
-            ${rows || '<div class="svc"><span>No heartbeat received yet</span><span>—</span></div>'}
+            <p class="seen">${seenText}</p>
+            ${rows || '<div class="svc"><span>No services reported</span><span>—</span></div>'}
           `;
           container.appendChild(card);
         }
