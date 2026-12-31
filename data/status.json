@@ -14,14 +14,14 @@
     },
     "server-b": {
       "label": "Server B",
-      "status": "degraded",
-      "last_seen": "2026-12-31T10:16:29.398740+00:00",
+      "status": "up",
+      "last_seen": "2026-12-31T10:19:24.346798+00:00",
       "services": {
-        "Backups": "down",
+        "Backups": "up",
         "Docker": "up",
         "WireGuard": "up"
       }
     }
   },
-  "updated_at": "2026-12-31T10:18:04.504640+00:00"
+  "updated_at": "2026-12-31T10:19:24.346798+00:00"
 }
