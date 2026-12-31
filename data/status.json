@@ -2,14 +2,14 @@
   "servers": {
     "server-a": {
       "label": "Server A (Primary)",
-      "status": "degraded",
-      "last_seen": "2026-12-31T08:53:52.588947+00:00",
+      "status": "up",
+      "last_seen": "2026-12-31T09:04:47.803778+00:00",
       "services": {
         "Docker": "up",
         "Git": "up",
         "Website": "up",
         "WireGuard": "up",
-        "Workspace": "down"
+        "Workspace": "up"
       }
     },
     "server-b": {
@@ -23,5 +23,5 @@
       }
     }
   },
-  "updated_at": "2026-12-31T08:53:52.588947+00:00"
+  "updated_at": "2026-12-31T09:04:47.803778+00:00"
 }
