@@ -3,7 +3,7 @@
     "server-a": {
       "label": "Server A",
       "status": "up",
-      "last_seen": "2027-01-02T06:43:09.541085+00:00",
+      "last_seen": "2027-01-02T06:48:26.262886+00:00",
       "services": {
         "Docker": "up",
         "Git": "up",
@@ -14,14 +14,14 @@
     },
     "server-b": {
       "label": "Server B",
-      "status": "up",
+      "status": "down",
       "last_seen": "2027-01-02T06:28:16.016394+00:00",
       "services": {
-        "Backups": "up",
-        "Docker": "up",
-        "WireGuard": "up"
+        "Backups": "down",
+        "Docker": "down",
+        "WireGuard": "down"
       }
     }
   },
-  "updated_at": "2027-01-02T06:43:09.541085+00:00"
+  "updated_at": "2027-01-02T06:48:26.262886+00:00"
 }
